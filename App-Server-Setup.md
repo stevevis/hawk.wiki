@@ -60,6 +60,7 @@ Create some Mongo users.
     $ mongo
       > use admin
       > db.createUser({ user: "admin", pwd: "admin", roles: [ "root" ] })
+      > db.auth("admin", "admin")
       > use hawk
       > db.createUser({ user: "hawk", pwd: "hawk", roles: [ { role: "dbOwner", db: "hawk" } ] })
       > exit
@@ -102,6 +103,10 @@ Make sure .bashrc executes even in non-interactive mode by commenting out this c
 Export the AWS access key environment variables.
 
     $ echo -e 'export AWS_ACCESS_KEY_ID=XXXXXXXXXXXXXXXXXXXX\nexport AWS_SECRET_ACCESS_KEY=XXXXXXXXXXXXXXXXXXXX' >> ~/.bashrc
+
+Export the session key environment variables (you can generate session keys at http://randomkeygen.com/).
+
+    $ echo -e 'export HAWK_APP_KEY=hawk.sid\nexport HAWK_APP_SECRET=XXXXXXXXXXXXXXXXXXXX' >> ~/.bashrc
 
 Create a home for Hawk!
 
